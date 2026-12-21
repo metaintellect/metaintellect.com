@@ -1,6 +1,9 @@
 # Plan: move metaintellect.com from Hetzner/k3s to GitHub Pages
 
-Date: 2026-12-21. Status: ready to run in a fresh session.
+Date: 2026-12-21. Status: steps 1–6 done 2026-12-21 (Pages live on https://metaintellect.com, cert to 2027-03-21,
+HTTPS enforced). Open: Proton test mail (user), step 7 cleanup, step 8 old DNS names.
+Note: GitHub issued the cert only after the custom domain was removed and re-added once all dyna-ns anycast nodes
+served the new zone (its first DNS check hit stale nodes and was not retried).
 
 ## Why
 
