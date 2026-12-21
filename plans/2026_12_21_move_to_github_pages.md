@@ -37,6 +37,9 @@ GitHub Pages is free, gives HTTPS on a custom domain, and was the host before th
    - Apex `A` records (replace the single `46.224.236.202`): `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
    - Optional apex `AAAA`: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`.
    - `www` -> `CNAME metaintellect.github.io.` (replace the A record).
+     `www` also had a stray `protonmail-verification` TXT (same value as the apex one); delete it, since a CNAME cannot
+     coexist with other records. Proton verifies only the apex. Fallback if Proton lists `www` as a domain: keep the TXT and
+     give `www` the four apex A records instead of a CNAME.
    - Verify the current values against the GitHub docs ("Managing a custom domain for your GitHub Pages site") before applying.
      (Checked 2026-12-21: A/AAAA values above match; www CNAME is `metaintellect.github.io` without the repo name; no wildcard records.)
    - **Before** setting the custom domain: verify the domain for the personal account `metaintellect` (github.com/settings/pages -> Add a domain; it is a User, not an org). GitHub shows a
