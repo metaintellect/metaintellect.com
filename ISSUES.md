@@ -18,3 +18,4 @@
   - the copper and swoosh ramps.
 
   Nothing uses them yet. Add them from the artifact's `tokens.json` when a feature needs them.
+- **Dependabot: 4 moderate vulnerabilities on `master`** (reported by GitHub on push, 2026-12-21). Not yet triaged: https://github.com/metaintellect/metaintellect.com/security/dependabot
