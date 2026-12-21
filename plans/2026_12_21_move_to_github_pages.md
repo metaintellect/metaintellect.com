@@ -39,7 +39,7 @@ GitHub Pages is free, gives HTTPS on a custom domain, and was the host before th
    - `www` -> `CNAME metaintellect.github.io.` (replace the A record).
    - Verify the current values against the GitHub docs ("Managing a custom domain for your GitHub Pages site") before applying.
      (Checked 2026-12-21: A/AAAA values above match; www CNAME is `metaintellect.github.io` without the repo name; no wildcard records.)
-   - **Before** setting the custom domain: verify the domain for the org (org Settings -> Pages -> Add a domain). GitHub shows a
+   - **Before** setting the custom domain: verify the domain for the personal account `metaintellect` (github.com/settings/pages -> Add a domain; it is a User, not an org). GitHub shows a
      TXT record `_github-pages-challenge-metaintellect.metaintellect.com` with a one-time value; add it at the DNS provider,
      then click Verify. GitHub recommends this to prevent domain takeover.
    - Then in repo Settings -> Pages set Custom domain `metaintellect.com`, wait for the DNS check, and tick **Enforce HTTPS**
@@ -49,7 +49,7 @@ GitHub Pages is free, gives HTTPS on a custom domain, and was the host before th
    confirm Proton Mail records are unchanged (`dig MX/TXT metaintellect.com`) and send/receive a test mail.
 7. **Clean up the repo.** Delete `Dockerfile`, `.dockerignore`, the old `build.yml`. Update README/AGENTS docs if they
    mention GHCR, k3s or the rollout. Delete the Actions secret `METAINTELLECT_SITE_DEPLOY_SSH_KEY`. Delete the GHCR
-   package `metaintellect.com` (and `nn-rag-web` if it is no longer used) in the GitHub org package settings.
+   package `metaintellect.com` (and `nn-rag-web` if it is no longer used) in the account's package settings.
 8. **Remove the old DNS names** `n8n.` and `nn.` (and any leftover `fit.`/`grafana.`; `fit.`/`grafana.` were already removed).
 
 ## Do this only after step 6 passes (separate decision, `k8s-lab` repo)
