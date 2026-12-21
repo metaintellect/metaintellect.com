@@ -19,3 +19,4 @@
 
   Nothing uses them yet. Add them from the artifact's `tokens.json` when a feature needs them.
 - **Dependabot: 4 moderate vulnerabilities on `master`** (reported by GitHub on push, 2026-12-21). Not yet triaged: https://github.com/metaintellect/metaintellect.com/security/dependabot
+- **NN-RAG copy goes stale after the VPS shutdown**: `src/content/sections/ai-philosophy.md:16` says NN-RAG "runs as a systemd service" (present tense), and `src/content/projects/nn-rag.md` still has `status: "Live demo coming soon"`. Reword to past tense / drop the status once `nn-rag.service` is stopped (k8s-lab step in plans/2026_12_21_move_to_github_pages.md).
