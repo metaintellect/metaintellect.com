@@ -38,6 +38,10 @@ GitHub Pages is free, gives HTTPS on a custom domain, and was the host before th
    - Optional apex `AAAA`: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`.
    - `www` -> `CNAME metaintellect.github.io.` (replace the A record).
    - Verify the current values against the GitHub docs ("Managing a custom domain for your GitHub Pages site") before applying.
+     (Checked 2026-12-21: A/AAAA values above match; www CNAME is `metaintellect.github.io` without the repo name; no wildcard records.)
+   - **Before** setting the custom domain: verify the domain for the org (org Settings -> Pages -> Add a domain). GitHub shows a
+     TXT record `_github-pages-challenge-metaintellect.metaintellect.com` with a one-time value; add it at the DNS provider,
+     then click Verify. GitHub recommends this to prevent domain takeover.
    - Then in repo Settings -> Pages set Custom domain `metaintellect.com`, wait for the DNS check, and tick **Enforce HTTPS**
      (certificate issuance can take up to about an hour).
 6. **Verify.** `dig` the apex and `www`; `curl -I https://metaintellect.com` and `https://www.metaintellect.com` (www should
